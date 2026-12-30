@@ -1,0 +1,23 @@
+name: ci
+on:                          # WHEN it runs
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read             # robot can read code, not change it
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04    # a fresh Linux computer
+    timeout-minutes: 5
+    steps:                   # WHAT it does, in order
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false   # don't leave its login behind
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"       # use your version from step 1
+      - run: python -m pip install -r requirements-dev.txt   # get tools
+      - run: ruff check .                                    # find mistakes
+      - run: python -m pytest -q tests
