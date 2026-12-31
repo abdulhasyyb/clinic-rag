@@ -1,5 +1,6 @@
 import pytest
-from drills import(mask_email, count_denied, over_limit, can, parse_log)
+
+from drills import can, count_denied, mask_email, over_limit, parse_log
 
 
 def test_mask_email():

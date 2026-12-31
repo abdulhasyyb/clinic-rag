@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from clinic.errors import Forbidden, NotFound
 from clinic.models import Note, User
@@ -14,7 +14,7 @@ class NoteService:
     def _log(self, user, action, note_id, allowed):
         # ids only, never the note text
         self.audit.append({
-            "time": datetime.now(timezone.utc),
+            "time": datetime.now(UTC),
             "user_id": user.id,
             "tenant_id": user.tenant_id,
             "action": action,

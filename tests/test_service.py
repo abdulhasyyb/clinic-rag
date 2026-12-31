@@ -1,4 +1,5 @@
 import pytest
+
 from clinic.errors import Forbidden, NotFound
 from clinic.models import User
 from clinic.service import NoteService
